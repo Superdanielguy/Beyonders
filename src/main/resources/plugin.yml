@@ -1,0 +1,28 @@
+name: Beyonders
+version: '${version}'
+main: com.beyonders.BeyondersPlugin
+api-version: '1.21'
+description: 22 Beyonder pathways, Sequence 9 to 0. Potions, digestion, sanity and losing control.
+commands:
+  beyonder:
+    description: Open the Beyonder menu and manage your pathway.
+    aliases: [lotm, by, beyonders]
+  a1:
+    description: Cast ability slot 1.
+    aliases: [ability1]
+  a2:
+    description: Cast ability slot 2.
+    aliases: [ability2]
+  a3:
+    description: Cast ability slot 3.
+    aliases: [ability3]
+  a4:
+    description: Cast ability slot 4.
+    aliases: [ability4]
+  a5:
+    description: Cast ability slot 5.
+    aliases: [ability5]
+permissions:
+  beyonders.admin:
+    description: Admin commands (set, give, digest, sanity, reset, reload).
+    default: op

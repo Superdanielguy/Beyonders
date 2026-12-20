@@ -1,0 +1,41 @@
+# ------------------------------------------ BEYONDERS ------------------------------------------ #
+
+# Dying to another player drops your Beyonder Characteristic and drops you one Sequence.
+pvp-death:
+  drop-sequence: true
+  # Same killer on the same victim within this many minutes gives nothing (anti-farm).
+  farm-protection-minutes: 10
+
+# Dying to anything else (mobs, fall, lava).
+other-death:
+  drop-sequence: false
+
+# Losing control happens when sanity hits 0.
+lose-control:
+  # How long you rampage before it ends.
+  seconds: 30
+  # true = you die at the end and drop a Sequence. false = you survive with low sanity.
+  lethal: true
+
+# Only one player per pathway can hold Sequence 0.
+unique-sequence-0: true
+
+# Multiplies all digestion gain. 2.0 = digest twice as fast.
+digestion-speed: 1.0
+
+# Chance (0-1) for a Seq 9 to 7 formula in any loot chest.
+loot:
+  formula-chance: 0.18
+  rare-formula-chance: 0.25
+
+# Chance for a monster kill to drop a Beyonder essence (main potion ingredient).
+drops:
+  common-essence: 0.035
+  strong-essence: 0.08
+  boss-essence: 1.0
+  boss-formula: 0.6
+  seq1-essence: 0.06
+  seq0-essence: 0.04
+
+# Show the ability bar on the action bar.
+hud: true
