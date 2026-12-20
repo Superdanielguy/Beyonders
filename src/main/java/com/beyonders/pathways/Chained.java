@@ -23,14 +23,14 @@ public final class Chained {
 
     static void chain(com.beyonders.ability.CastCtx c, Location a, Location b, int life) {
         Vector d = b.toVector().subtract(a.toVector());
-        Disp.glow(Disp.beam(a, d, Material.CHAIN, 0.25f, (float) d.length(), life), c.c3);
+        Disp.glow(Disp.beam(a, d, Material.IRON_CHAIN, 0.25f, (float) d.length(), life), c.c3);
         Fx.line(a, b, 0.4, c.c1, c.c2, 0.8f);
     }
 
     public static Pathway build() {
         Pathway w = new Pathway("chained", "Chained", "⛓",
                 Fx.rgb(170, 170, 180), Fx.rgb(40, 40, 45), Fx.rgb(200, 80, 60),
-                Material.CHAIN, Material.CHAIN, Acting.TAKE_DAMAGE,
+                Material.IRON_CHAIN, Material.IRON_CHAIN, Acting.TAKE_DAMAGE,
                 "Prisoners of their own curse. Beasts, undeath and chains.");
 
         w.seq(9, "Prisoner",
@@ -41,7 +41,7 @@ public final class Chained {
                     c.cleanse(c.p);
                     c.svc().unstun(c.p);
                     c.self(SPEED, 5, 1);
-                    Fx.blockBits(c.chest(), Material.CHAIN, 14, 0.4);
+                    Fx.blockBits(c.chest(), Material.IRON_CHAIN, 14, 0.4);
                     Fx.burst(c.chest(), c.c1, c.c3, 10, 1.2);
                     c.sound("block.chain.break:1:0.6, block.chain.break:1:0.9, entity.item.break:1:0.6");
                     return true;
@@ -118,7 +118,7 @@ public final class Chained {
                         chain(c, c.chest(), t.getLocation().add(0, 1, 0), 60);
                         c.stun(t, 3);
                         c.hit(t, 6);
-                        Disp.circle(t.getLocation(), Material.CHAIN, 6, 0.6, 0.3f, 60);
+                        Disp.circle(t.getLocation(), Material.IRON_CHAIN, 6, 0.6, 0.3f, 60);
                     }
                     if (n == 0) return c.fail("No one to bind.");
                     c.sound("block.chain.place:1:0.5, block.chain.hit:1:0.6, item.armor.equip_chain:1:0.6");
@@ -186,7 +186,7 @@ public final class Chained {
                 c -> {
                     Location at = c.feet();
                     c.glyph(at.clone().add(0, 5, 0), "⛓", 5f, 80);
-                    Disp.circle(at, Material.CHAIN, 20, 6, 0.6f, 100);
+                    Disp.circle(at, Material.IRON_CHAIN, 20, 6, 0.6f, 100);
                     c.sound("block.chain.place:1:0.4, block.anvil.land:1:0.5, entity.warden.sonic_charge:1:0.5");
                     for (LivingEntity t : c.enemies(at, 25)) {
                         chain(c, at.clone().add(0, 5, 0), t.getLocation().add(0, 1, 0), 100);

@@ -1,6 +1,6 @@
 # Beyonders
 
-A Paper plugin (1.21.8, Java 21) inspired by *Lord of the Mysteries*. It has all 22 pathways, each with Sequences 9 to 0. Every Sequence has its own passive and its own ability, with particles and display entities.
+A Paper plugin (Minecraft 26.3, Java 25) inspired by *Lord of the Mysteries*. It has all 22 pathways, each with Sequences 9 to 0. Every Sequence has its own passive and its own ability, with particles and display entities.
 
 ## Features
 
@@ -53,4 +53,4 @@ See `src/main/resources/config.yml` (copied to `plugins/Beyonders/config.yml` on
 ./gradlew build
 ```
 
-On Windows, use `gradlew.bat build`. The jar ends up in `build/libs/Beyonders-1.0.0.jar`. Drop it into your server's `plugins` folder. You need Paper 1.21.8 or newer and Java 21.
+On Windows, use `gradlew.bat build`. The jar ends up in `build/libs/Beyonders-1.0.0.jar`. Drop it into your server's `plugins` folder. You need Paper 26.3 and Java 25.
