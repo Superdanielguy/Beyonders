@@ -39,3 +39,9 @@ drops:
 
 # Show the ability bar on the action bar.
 hud: true
+
+# Auto-update from GitHub releases. /beyonder update downloads the newest one;
+# it is applied on the next restart.
+updater:
+  check-on-start: true
+  repo: Superdanielguy/Beyonders

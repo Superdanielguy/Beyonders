@@ -1,0 +1,40 @@
+name: Release
+
+# Every push to main builds the plugin and publishes it as a GitHub release.
+# The server's /beyonder update command downloads the newest release.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon -Pver=1.0.${{ github.run_number }}
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v1.0.${{ github.run_number }}
+          NOTES: ${{ github.event.head_commit.message }}
+        run: |
+          printf '%s\n' "${NOTES:-Manual build}" > notes.txt
+          gh release create "$TAG" build/libs/Beyonders.jar --title "Beyonders $TAG" --notes-file notes.txt --target "$GITHUB_SHA"

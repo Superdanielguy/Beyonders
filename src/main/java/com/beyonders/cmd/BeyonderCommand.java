@@ -22,7 +22,7 @@ import java.util.UUID;
 public final class BeyonderCommand implements TabExecutor {
 
     private static final List<String> PLAYER_SUBS = List.of("menu", "pathways", "info", "trust", "untrust", "trusted", "keys");
-    private static final List<String> ADMIN_SUBS = List.of("set", "clear", "give", "digest", "sanity", "cd", "reload");
+    private static final List<String> ADMIN_SUBS = List.of("set", "clear", "give", "digest", "sanity", "cd", "reload", "update");
 
     private final BeyondersPlugin plugin;
     private final BeyonderService svc;
@@ -81,6 +81,7 @@ public final class BeyonderCommand implements TabExecutor {
                 d.spirit = d.maxSpirit();
                 send(s, "&aReset cooldowns and spirituality for " + t.getName() + ".");
             }
+            case "update" -> plugin.updater().update(s, a.length > 1 && a[1].equalsIgnoreCase("force"));
             case "reload" -> {
                 plugin.reloadConfig();
                 send(s, "&aConfig reloaded.");
@@ -94,7 +95,7 @@ public final class BeyonderCommand implements TabExecutor {
         send(s, "&f&l" + Txt.small("beyonders"));
         send(s, "&7/beyonder &8· &fmenu, pathways, info, trust, untrust, trusted, keys");
         send(s, "&7/a1 &8- &7/a5 &8· &fcast an ability slot");
-        if (admin) send(s, "&7Admin &8· &fset, clear, give, digest, sanity, cd, reload");
+        if (admin) send(s, "&7Admin &8· &fset, clear, give, digest, sanity, cd, reload, update");
     }
 
     private Player target(CommandSender s, String[] a, int i) {

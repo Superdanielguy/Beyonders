@@ -4,6 +4,10 @@ import com.beyonders.ability.AbilityService;
 import com.beyonders.cmd.BeyonderCommand;
 import com.beyonders.core.BeyonderService;
 import com.beyonders.core.Summons;
+import com.beyonders.core.Updater;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import com.beyonders.data.DataStore;
 import com.beyonders.fx.Disp;
 import com.beyonders.fx.Fx;
@@ -26,6 +30,7 @@ public final class BeyondersPlugin extends JavaPlugin {
     private AbilityService abilities;
     private Summons summons;
     private Menus menus;
+    private Updater updater;
 
     @Override
     public void onEnable() {
@@ -68,6 +73,16 @@ public final class BeyondersPlugin extends JavaPlugin {
 
         for (Player p : Bukkit.getOnlinePlayers()) service.onJoin(p);
         getLogger().info("Loaded " + Pathways.all().size() + " pathways.");
+
+        updater = new Updater(this, getFile());
+        pm.registerEvents(new Listener() {
+            @EventHandler
+            public void onJoin(PlayerJoinEvent e) {
+                Player p = e.getPlayer();
+                Bukkit.getScheduler().runTaskLater(BeyondersPlugin.this, () -> { if (p.isOnline()) updater.notifyJoin(p); }, 60L);
+            }
+        }, this);
+        updater.checkOnStart();
     }
 
     @Override
@@ -82,4 +97,5 @@ public final class BeyondersPlugin extends JavaPlugin {
     public AbilityService abilities() { return abilities; }
     public Summons summons() { return summons; }
     public Menus menus() { return menus; }
+    public Updater updater() { return updater; }
 }

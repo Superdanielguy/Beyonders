@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.beyonders'
-version = '1.0.0'
+version = findProperty('ver') ?: '1.0.0'
 
 repositories {
     mavenCentral()
@@ -31,5 +31,5 @@ processResources {
 }
 
 jar {
-    archiveBaseName = 'Beyonders'
+    archiveFileName = 'Beyonders.jar'
 }

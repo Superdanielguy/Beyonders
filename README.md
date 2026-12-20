@@ -40,8 +40,15 @@ Admin commands need `beyonders.admin` (op by default):
 | `/beyonder sanity <player> <0-100>` | Set sanity |
 | `/beyonder cd [player]` | Reset cooldowns and refill spirituality |
 | `/beyonder reload` | Reload config |
+| `/beyonder update [force]` | Download the newest release; applied on restart |
 
 Pathway ids are lowercase with no spaces: `fool`, `door`, `error`, `visionary`, `sun`, `tyrant`, `whitetower`, `hangedman`, `darkness`, `death`, `twilightgiant`, `demoness`, `redpriest`, `hermit`, `paragon`, `wheeloffortune`, `mother`, `moon`, `abyss`, `chained`, `blackemperor`, `justiciar`.
+
+## Auto-update
+
+Every push to `main` is built by GitHub Actions and published as a release (`v1.0.N`) with `Beyonders.jar` attached.
+
+On the server, run `/beyonder update` (admin). It downloads the newest release into `plugins/update/`, and Paper swaps it in on the next restart. `/beyonder update force` re-downloads even if you're already on the latest version. With `updater.check-on-start: true` the server checks GitHub on startup and tells ops when they join.
 
 ## Config
 
@@ -53,4 +60,4 @@ See `src/main/resources/config.yml` (copied to `plugins/Beyonders/config.yml` on
 ./gradlew build
 ```
 
-On Windows, use `gradlew.bat build`. The jar ends up in `build/libs/Beyonders-1.0.0.jar`. Drop it into your server's `plugins` folder. You need Paper 26.3 and Java 25.
+On Windows, use `gradlew.bat build`. The jar ends up in `build/libs/Beyonders.jar`. Drop it into your server's `plugins` folder. You need Paper 26.3 and Java 25.
